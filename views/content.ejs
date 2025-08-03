@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/output.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
+</head>
+
+<body class="w-full  overflow-auto">
+    <div class="box  min-h-full flex flex-col  w-full bg-black  ">
+        <nav class="w-full h-[70px] px-2 py-2 flex justify-between border-b items-center border-white ">
+            <h1 class="flex items-center"><i class="ri-book-shelf-line text-white text-5xl"></i></h1>
+            <a href="/">Home</a>
+        </nav>
+
+ <% if(!(list.length>0)  ){ %>  
+        <div class=" w-[90%]  min-h-[calc(100vh-70px)] bg-black mx-auto p-5">
+                <h1 class="text-center text-8xl underline decoration-2 decoration-slate-600"><%=result.name %></h1>
+            <div class="flex w-full gap-1 justify-between p-2 h-[70%]">
+            <div class="w-[40%] h-[40rem]">
+                <a class="w-full  h-full" href="https://www.amazon.com/s?k=<%=result.cover_id %>">
+                    <img  class="w-full h-full rounded-md border border-white object-cover" src="https://covers.openlibrary.org/b/isbn/<%=result.cover_id%>-M.jpg" alt="<%=result.name %>">
+                </a>
+            </div>
+                <div class="w-[50%] flex flex-col gap-8 items-start justify-center">
+                    <h1 class="text-2xl" >Author:<%=obj %></h1>
+                    <h1 class="text-2xl" >Published Date:<%=publishdate %></h1>
+                    <h1 class="text-2xl">Rate:<%=result.rating %> </h1>
+                    
+                    <h1 class="text-2xl"   >read Date:<%=result.review_date %></h1>
+                </div>
+            </div>
+            <!-- about Notes -->
+         
+            <div class="border rounded-md bg-slate-700 p-3 mt-9">
+                <h1>About Notes:</h1>
+
+                <p><%=result.about %></p>
+            </div>
+
+            <div class="border rounded-md p-2 mt-4 bg-slate-700">
+                <h1>My Review:</h1>
+                <p class="" id="title-<%=result.book_id%>"><%=result.review %>
+                </p>
+                <form action="/updted_content" id="form-<%=result.book_id%>" method="post" hidden>
+                    <textarea name="content" class="text-white w-full max-w-2xl p-4 rounded-md resize-y bg-slate-800 overflow-y-auto font-mono leading-relaxed" rows="8" cols="30" id="content-<%=result.book_id%>" hidden>
+                        
+                    <%=result.review %>
+                    </textarea >
+                  <input type="text" name="id" value="<%=result.book_id%>" hidden>
+                  <button id="done-<%=result.book_id%>" class="px-4 py-2 bg-white rounded-md text-black">Done</button>
+                </form>
+               
+            
+            </div>
+             <button class="px-5 py-2 bg-red-400 mt-5" id="edit-<%=result.book_id %>" onclick="hanlde('<%=result.book_id%>') ">EDIT</button>
+
+            </div>
+        <% }else{ %>
+            <div class="w-full  ">
+              
+                
+            <div class="w-[80%] min-h-[calc(100vh-70px)] bg-sky-900 p-2 flex flex-col mx-auto">
+                    <h1 class="text-center text-8xl underline decoration-2 decoration-slate-600"><%=list[0].title %></h1>
+            <div class="flex w-full gap-1 justify-around p-2 h-[70%]">
+            <div class="w-[40%] h-[50rem]">
+                <a class="w-full  h-full" href="https://www.amazon.com/s?k=">
+            <img  class="w-full h-full rounded-md border border-white object-cover" src="https://covers.openlibrary.org/b/id/<%=list[0].cover_id%>-M.jpg" alt="">
+                </a>
+            </div>
+                <div class="w-[50%] flex flex-col gap-8 items-start justify-center bg-slate-500 rounded-md p-4">
+                    <form action="/updatethis"  class="w-full flex flex-col gap-3" method="post">
+                    <h1 class="text-2xl" >Author:<%=list[0].authorname %></h1>
+                    
+                    <h1 class="text-2xl"  >Published Date:<%=list[0].publishdate %></h1>
+                   
+                    <h1 class="text-2xl"   >read Date:</h1>
+                    <input type="text" name="readdate" class="bg-white text-black rounded-md" id="">
+                    <h1 class="text-2xl">Rate:</h1>
+                    <input type="text" name="rate" class="bg-white text-black rounded-md" id="">
+                    <h1 class="text-2xl">About:</h1>
+                    <textarea name="about" id="" rows="10" cols="20" class="p-3 bg-white text-black w-[90%] rounded-md" >
+                    </textarea>
+                    <h1 class="text-2xl">ISBN:</h1> 
+                    <input type="text" name="cover_id" class="bg-white text-black rounded-md" id=""  >
+                    <h1 class="text-2xl">Review:</h1>
+                    <textarea name="review" id="" rows="10" cols="30" class="p-3 bg-white text-black w-full rounded-md" >
+
+                    </textarea>
+                     <input type="submit" name="Done" class="bg-teal-400 border hover:shadow px-3   text-black" id="">
+                     <input type="text" name="title" value="<%=list[0].title %>" hidden>
+
+                     <input type="text" name="slug" value="<%=list[0].slug1 %>" hidden>
+                    </form>
+                   
+                </div>
+            </div>
+                
+                
+            </div>
+            <% } %>
+
+     </div>
+ 
+</body>
+</html>
+
+
+<script>
+
+    function hanlde(id){
+           document.getElementById("title-"+id).setAttribute("hidden",true);
+           document.getElementById("edit-"+id).setAttribute("hidden",true);
+           document.getElementById("content-"+id).removeAttribute("hidden");
+           document.getElementById("done-"+id).removeAttribute("hidden");
+            document.getElementById("form-"+id).removeAttribute("hidden");
+    }
+</script>

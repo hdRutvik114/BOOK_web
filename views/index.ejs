@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/output.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
+</head>
+
+<body>
+    <div class="box  min-h-screen flex flex-col  w-full bg-black  ">
+        <nav class="w-full h-[70px] px-2 py-2 flex justify-between border-b items-center border-white ">
+            <h1 class="flex items-center"><i class="ri-book-shelf-line text-white text-5xl"></i></h1>
+            <div class="w-[25%]  flex gap-2 justify-around items-center p-2">
+                <div class="border-1 w-full border-white rounded-2xl flex h-[30px] ">
+                    <form action="/search" class="h-full w-[100%] flex items-center justify-around p-1" method="post">
+                        <input class="h-[100%] w-[80%]  border-0 outline-0 p-1 " placeholder="Book name or isbn from db"
+                            type="text" name="search" id="">
+                        <button class="w-[10%] "><i class="ri-search-2-line text-white text-2xl"></i></button>
+                    </form>
+                </div>
+
+                <h2 class="text-2xl"><a href="/">Home</a></h2>
+            </div>
+
+
+        </nav>
+        <div
+            class="h-[15rem] w-[80%] bg-white mx-auto  text-black p-2 rounded-md bg-[url('/images/grid.jpg')] bg-cover bg-center px-9 hover:shadow-2xl shadow-blue-300 transition ease-in-out duration-400">
+            <h1 class="text-5xl underline">My name is unkown</h1>
+            <div class="flex gap-1 w-full h-[60%] mt-3">
+                <p class="w-[60%] h-full font-bold text-[18px]">Reading books enhances knowledge, imagination, and
+                    focus. It helps us explore
+                    new ideas, relax our minds, and grow personally. Whether it's fiction or non-fiction, books offer
+                    endless value. Discover thousands of free books at <a href="https://openlibrary.org" target="_blank"
+                        class="text-blue-400 font-extrabold underline">OpenLibrary</a>, a perfect platform for every
+                    curious reader.
+                </p>
+                <div class="flex-1 h-full overflow-hidden">
+                    <img src="/images/image1.jpg" class="w-full object-cover h-full border-1" alt="">
+                </div>
+            </div>
+            <p class="mt-2 underline font-bold">Hope you like it...Thank you </p>
+        </div>
+
+        <main class="container mx-auto border-x min-h-[calc(100vh_-_70px)] w-[80%] bg-black ">
+
+            <div class="w-[100%] mt-2 px-1 border-y flex gap-4 items-center justify-between">
+                <div class="bg-black text-white p-4 font-mono">
+                    <form action="/" class="" method="get">
+                        <label for="sortSelect" class="mr-2 text-base">Sort by:</label>
+                        <select id="sortSelect"
+                            class="bg-black text-white border-none text-base px-2 py-1 focus:outline-none cursor-pointer"
+                            name="picker">
+                            <option value="">-- Select --</option>
+                            <option value="rateing">Rate</option>
+                            <option value="name">A - Z</option>
+                            <option value="date">Recent</option>
+                        </select>
+                        <input type="submit" value="GO" class="px-2 py-1 text-black bg-white border-0">
+                    </form>
+
+                </div>
+                <div class="flex items-end gap-1 w-[40%] ">
+                    <form action="/fetchitem" class="flex items-center gap-2 justify-center" method="post">
+                        <input class=" px-2 my-1 border-0 outline-0 p-2 rounded-2xl bg-slate-500"
+                            placeholder="Book name or isbn " type="text" name="searchitem" id="">
+                        <button class="bg-white px-3   text-black ">Add Book</button>
+                    </form>
+                </div>
+
+            </div>
+            <!-- Contents here starts  -->
+
+            <%if(result.length>0) {%>
+
+                <div class="mt-4 w-full px-2 ">
+                    <% for(let list of result) {%>
+                        <div
+                            class="w-[90%]  bg-slate-700 border-dotted flex justify-around items-center py-3 gap-1 mx-auto rounded-md mt-4  shadow-blue-400">
+
+                            <div class="w-[40%] h-[40rem]">
+                                <a class="w-full " href="/views/<%=list.slug%>"><img
+                                        src="https://covers.openlibrary.org/b/isbn/<%=list.cover_id %>-M.jpg "
+                                        class="w-full h-full border object-cover rounded-2xl" alt=""></a>
+                            </div>
+                            <div class="w-[55%] px-2 flex flex-col gap-3">
+                                <div class="flex gap-6 flex-col">
+                                    <h1
+                                        class="text-8xl text-white font-semibold underline decoration-slate-500 decoration-2 ">
+                                        <a href="/views/<%=list.slug%>">
+                                            <%=list.name %>
+                                        </a>
+                                    </h1>
+                                    <p>
+                                        <span>Date:<%=list.review_date %></span> <span>Rating:<%=list.rating %>
+                                                /10</span>
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <h1>About:</h1>
+                                    <p>
+                                        <%=list.about %>
+                                    </p>
+                                </div>
+
+                                <h1>Amazon link: <a class="text-blue-600"
+                                        href="https://www.amazon.com/s?k=<%=list.cover_id %>">
+                                        <%=list.name%>
+                                    </a> </h1>
+                            </div>
+
+                        </div>
+                        <% } %>
+
+
+
+
+
+
+
+                </div>
+                <% }else{ %>
+                    <div
+                        class="w-[90%] h-[20rem] mt-5 flex justify-center items-center bg-slate-500 border border-white rounded-md p-5 mx-auto">
+                        <h1 class="text-5xl">There is nothing in Database called <%=result2 %>
+                        </h1>
+
+                    </div>
+                    <% } %>
+
+
+        </main>
+
+        <footer class=" w-full h-[200px] border-t flex justify-center items-center flex-col">
+            <h1 class="text-4xl">All rights Reserved</h1>
+            <p>email:unknown@gmail.com</p>
+        </footer>
+
+    </div>
+</body>
+
+</html>
