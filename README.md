@@ -42,4 +42,7 @@ Here’s the form section:
 
 ![Form Screenshot](../1.books_read/public/images/editpage.png)
 
+Some parts needs to get updated.... SOON WILL BE UPDATED..
+
+
 
